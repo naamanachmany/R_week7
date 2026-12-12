@@ -1,4 +1,4 @@
-#### TASK 1 ####
+#### TASK 1 updated ####
 
 #Create a script that generates a CSV file containing data for 6 subjects.
 
@@ -7,17 +7,16 @@
 #Save the data structure as a CSV file and ensure that it can be opened in external software (e.g., Excel).
 
 #1. Generate data
-subj = c(1,2,3,4,5,6)
-gender = c("male", "male", "male", "female", "female", "male")
-age = c(15, 29, 31, 28, 20, 35)
-depression = c(0, 1, 0, 0, 1, 1)
+set.seed(42)
+n <- 6
+
+subj <- 1:n
+gender <- factor(sample(c("male", "female"), n, replace = TRUE))
+age = sample(15:40, n, replace = TRUE)
+depression = sample(c(0,1), n, replace = TRUE)
 
 #combine into a data frame
-df = data.frame(subj = subj,
-                gender = gender,
-                age = age,
-                depression, depression
-  )
+df = data.frame(subj, gender, age, depression)
 
 #save data frame to CSV
 write.csv(df, "data.csv", row.names = FALSE)
