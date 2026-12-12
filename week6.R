@@ -6,6 +6,7 @@ file_names = dir("~/Downloads/stroop_data")
 df = data.frame()
 
 for (file in file_names) {
+  temp_data = read.csv(file.path("~/Downloads/stroop_data", file))
   df = rbind(df, temp_data)
 }
 
